@@ -162,6 +162,14 @@ B\t20`,
     });
   });
 
+  it("parses a quoted first cell after a CSV byte order mark", () => {
+    const csv = '\uFEFF"City, state",Sales\nBoston,12\nChicago,18';
+    expect(tryParseSpreadsheet(csv)).toMatchObject({
+      ok: true,
+      data: { labels: ["Boston", "Chicago"], series: [{ values: [12, 18] }] },
+    });
+  });
+
   it("parses quoted CSV cells containing commas and quotes", () => {
     const result = tryParseSpreadsheet(
       `App or package,LOC,SLOC

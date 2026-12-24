@@ -162,7 +162,7 @@ const parseDelimitedText = (
 
 export const tryParseSpreadsheet = (text: string): ParseSpreadsheetResult => {
   // Copy/paste from excel, spreadsheets, TSV, CSV, semicolon-separated.
-  const normalizedText = text.replace(/\r\n?/g, "\n");
+  const normalizedText = text.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
   const parseDelimitedLines = (delimiter: "\t" | "," | ";") =>
     parseDelimitedText(normalizedText, delimiter);
 
